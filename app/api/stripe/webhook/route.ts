@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { stripe, STRIPE_CONFIG } from '@/lib/stripe/stripe'
-import { prisma } from '@/lib/db/prisma'
 
 export async function POST(req: NextRequest) {
+  if (!stripe) {
+    return NextResponse.json({ error: 'Stripe not configured' }, { status: 500 })
+  }
+
   const body = await req.text()
   const signature = req.headers.get('stripe-signature')
 

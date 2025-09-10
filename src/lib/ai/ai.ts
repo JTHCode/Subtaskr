@@ -1,63 +1,20 @@
-import { openai } from '@ai-sdk/openai'
-import { google } from '@ai-sdk/google'
-import { generateText, streamText } from 'ai'
-
-// Initialize AI providers
-const openaiProvider = openai({
-  apiKey: process.env.OPENAI_API_KEY,
-})
-
-const geminiProvider = google({
-  apiKey: process.env.GEMINI_API_KEY,
-})
-
-// Default to OpenAI, fallback to Gemini
-const getProvider = () => {
-  if (process.env.OPENAI_API_KEY) {
-    return openaiProvider
-  }
-  if (process.env.GEMINI_API_KEY) {
-    return geminiProvider
-  }
-  throw new Error('No AI provider API key found')
-}
-
+// Placeholder AI functions - to be implemented with proper AI SDK integration
 export async function generateAIResponse(prompt: string, options?: {
   maxTokens?: number
   temperature?: number
 }) {
-  try {
-    const result = await generateText({
-      model: getProvider(),
-      prompt,
-      maxTokens: options?.maxTokens || 1000,
-      temperature: options?.temperature || 0.7,
-    })
-
-    return result.text
-  } catch (error) {
-    console.error('AI generation error:', error)
-    throw new Error('Failed to generate AI response')
-  }
+  // TODO: Implement proper AI integration
+  console.log('AI generation requested:', { prompt, options })
+  return "AI response placeholder - implement with OpenAI/Gemini integration"
 }
 
 export async function streamAIResponse(prompt: string, options?: {
   maxTokens?: number
   temperature?: number
 }) {
-  try {
-    const result = await streamText({
-      model: getProvider(),
-      prompt,
-      maxTokens: options?.maxTokens || 1000,
-      temperature: options?.temperature || 0.7,
-    })
-
-    return result
-  } catch (error) {
-    console.error('AI streaming error:', error)
-    throw new Error('Failed to stream AI response')
-  }
+  // TODO: Implement proper AI streaming integration
+  console.log('AI streaming requested:', { prompt, options })
+  throw new Error('AI streaming not implemented yet')
 }
 
 // Specific functions for Subtaskr features
@@ -89,7 +46,7 @@ export async function generatePromptForTask(taskDescription: string) {
   return generateAIResponse(prompt, { maxTokens: 1000 })
 }
 
-export async function generateProjectSummary(projectData: any) {
+export async function generateProjectSummary(projectData: Record<string, unknown>) {
   const prompt = `Generate a comprehensive project summary in Markdown format for this project data: ${JSON.stringify(projectData)}
   
   Include:
