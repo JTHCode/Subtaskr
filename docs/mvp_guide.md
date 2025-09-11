@@ -1,83 +1,91 @@
-# Subtaskr MVP Guide
+# Subtaskr MVP Outline
 
-## Project Overview
+## 1. Project Overview
 
-**Subtaskr** is an AI-powered web app that helps users break down big projects into actionable steps, generate AI-friendly prompts for each step, and produce structured project summaries.
+**Subtaskr** is an AI-powered web app that helps users break down big projects into clear, actionable steps.
 
-## Core Features (MVP)
+The MVP will focus on **solo-user workflows**, offering three core features:
 
-### 1. Break Down
-- AI-generated subtask decomposition
-- Convert high-level project descriptions into actionable tasks
-- Priority and time estimation for each task
+- **Break Down** – expand a step into smaller sub-steps
+- **Promptify** – generate an AI-friendly prompt for a task/subtask
+- **Smart Summary** – generate a project-wide summary (like a README)
 
-### 2. Promptify  
-- AI prompt generation for individual tasks
-- Optimized prompts for AI assistance
-- Context-aware prompt suggestions
+---
 
-### 3. Smart Summary
-- Markdown-style project overview generation
-- Progress tracking and status updates
-- Resource and timeline summaries
+## 2. Core Features (MVP Scope)
 
-## Target Users
+- **User Accounts**
+    - Authentication: Email login (Clerk) ✅
+    - Free plan vs. Paid plan (feature restrictions) ✅
+- **Projects**
+    - Create new project (title + description) ✅
+    - View all projects (dashboard) ✅
+    - Delete/reorder projects ✅
+- **Tasks & Subtasks**
+    - Nested hierarchy (task → subtask → sub-subtask) ✅
+    - Add/edit/reorder tasks ✅
+    - Break Down (AI-generated subtasks) ✅
+- **Promptify**
+    - Generate a tailored AI prompt for any task ✅
+    - Display result in modal with copy-to-clipboard ✅
+    - **AI provider** (Chat GPT 5-mini - https://ai-sdk.dev/)
+- **Smart Summary**
+    - Generate project summary (Markdown export style) ✅
+    - Download/export summary (Markdown or PDF options) ✅
+- **Payments**
+    - Stripe integration (Checkout + Billing Portal) ✅
+    - Free Plan: 1 project, limited 25x Break Down/ 10x Promptify/ 3x Summary
+    - Paid Plan: multiple projects, increased usage 200x Break Down/ 75x Promptify/ 25x Summary (all limits are per month) ✅
+    - $14.99/m or $11.99/m billed annually
 
-- Solo developers and creators
-- Project managers
-- Students and researchers
-- Anyone working on complex projects
+---
 
-## Technical Architecture
+## 3. Tech Stack (MVP)
 
-### Frontend
-- Next.js 14+ with App Router
-- TypeScript for type safety
-- Tailwind CSS for styling
-- shadcn/ui for component library
+- **Frontend:** Next.js (TypeScript, Tailwind, React, shadcn/ui) ✅
+- **Backend:** Next.js Route Handlers (API) ✅
+- **Database:** PostgreSQL (Supabase) ✅
+- **ORM:** Prisma ✅
+- **Auth:** Clerk (Email login) ✅
+- **Payments:** Stripe ✅
+- **AI Layer:** OpenAI API via Vercel AI SDK ✅ (Fall back Gemini 2.0 Flash)
+- **Hosting:** Vercel (frontend + backend), Supabase (DB) ✅
 
-### Backend
-- Next.js API routes
-- Prisma ORM for database operations
-- Clerk for authentication
-- Stripe for payments
+---
 
-### Database
-- PostgreSQL via Supabase
-- User management
-- Project and task storage
-- AI artifact storage
+## 4. Data Models (Initial Sketch)
 
-### AI Integration
-- OpenAI GPT-4 for primary AI features
-- Gemini 2.0 Flash as fallback
-- Vercel AI SDK for streaming responses
+- **User**: id, email, plan, stripeCustomerId, createdAt, updatedAt
+- **Project**: id, userId, title, description, createdAt, updatedAt
+- **Task**: id, projectId, parentTaskId?, title, details, orderIndex, createdAt, updatedAt
+- **AIArtifact**: id, taskId, type (prompt, summary), content, model, createdAt
+- **PlanUsage**: userId, breakdownCount, promptifyCount, summaryCount, resetDate
 
-## User Flow
+---
 
-1. **Sign Up/Login**: Email-based authentication via Clerk
-2. **Create Project**: Enter project description and goals
-3. **Break Down**: AI generates actionable subtasks
-4. **Promptify**: Generate AI-optimized prompts for tasks
-5. **Track Progress**: Update task status and completion
-6. **Smart Summary**: Generate project overview and reports
+## 5. User Flow (MVP)
 
-## Monetization
+1. User signs up with email ✅
+2. User creates a project with title + description ✅
+3. Subtaskr auto-generates an initial roadmap (AI) ✅
+4. User expands tasks with **Break Down** ✅
+5. User generates prompts with **Promptify** ✅
+6. User clicks **Smart Summary** to export a Markdown-style overview ✅
+7. If free plan limits exceeded → upgrade prompt → Stripe Checkout ✅
 
-- Freemium model with usage limits
-- Premium subscription for unlimited usage
-- Stripe integration for payments and billing
+---
 
-## Success Metrics
+## 6. Non-Goals (for MVP)
 
-- User registration and retention
-- Project creation and completion rates
-- AI feature usage and satisfaction
-- Conversion to paid plans
+- No team/collaborative projects (solo only)
+- No mobile app (responsive web only)
+- No offline support
 
-## Future Enhancements
+---
 
-- Team collaboration features
-- Advanced AI models and customization
-- Integration with project management tools
-- Mobile app development
+## 7. Timeline (from Roadmap)
+
+- **Sep–Oct 2025:** Requirements, design, backend/frontend foundations
+- **Nov 2025:** Core features (Break Down, Promptify, Smart Summary)
+- **Dec 2025:** Payments, QA, Deployment
+- **Jan 2026:** Public beta launch

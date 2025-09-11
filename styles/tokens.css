@@ -1,0 +1,191 @@
+/* Design Tokens - Subtaskr */
+
+/* Color Ramps */
+:root {
+  /* Primary */
+  --color-primary-50: #f2f5fa;
+  --color-primary-100: #d9e1f2;
+  --color-primary-200: #b0bfe3;
+  --color-primary-300: #879ed4;
+  --color-primary-400: #5f7dc5;
+  --color-primary-500: #365cb6;
+  --color-primary-600: #39528d;
+  --color-primary-700: #1b3877;
+  --color-primary-800: #132855;
+  --color-primary-900: #0b2356;
+
+  /* Secondary */
+  --color-secondary-50: #f9fbff;
+  --color-secondary-100: #eff3fe;
+  --color-secondary-200: #dee6fb;
+  --color-secondary-300: #cdd9f9;
+  --color-secondary-400: #bcccf7;
+  --color-secondary-500: #aabff4;
+  --color-secondary-600: #95ace0;
+  --color-secondary-700: #7d91c2;
+  --color-secondary-800: #6575a3;
+  --color-secondary-900: #4d5985;
+
+  /* Neutral */
+  --color-neutral-50: #ffffff;
+  --color-neutral-100: #f9fbfc;
+  --color-neutral-200: #f0f7fb;
+  --color-neutral-300: #e1eef7;
+  --color-neutral-400: #d3e3ef;
+  --color-neutral-500: #b7cad7;
+  --color-neutral-600: #8fa4b3;
+  --color-neutral-700: #6d818e;
+  --color-neutral-800: #4a5962;
+  --color-neutral-900: #182024;
+
+  /* Success */
+  --color-success-50: #fcfbe6;
+  --color-success-100: #f9f6c1;
+  --color-success-200: #f4ef7d;
+  --color-success-300: #efe746;
+  --color-success-400: #eada1f;
+  --color-success-500: #e8d82e;
+  --color-success-600: #c4b622;
+  --color-success-700: #9d911b;
+  --color-success-800: #766d14;
+  --color-success-900: #51490d;
+
+  /* Warning */
+  --color-warning-50: #fff3f0;
+  --color-warning-100: #ffdcd6;
+  --color-warning-200: #ffb4aa;
+  --color-warning-300: #ff8a7c;
+  --color-warning-400: #f96b59;
+  --color-warning-500: #ee5e45;
+  --color-warning-600: #d04c34;
+  --color-warning-700: #a93d29;
+  --color-warning-800: #822e1f;
+  --color-warning-900: #5b1f14;
+
+  /* Destructive */
+  --color-destructive-50: #fff1f0;
+  --color-destructive-100: #ffd5d2;
+  --color-destructive-200: #ffa7a1;
+  --color-destructive-300: #f9776f;
+  --color-destructive-400: #f24f46;
+  --color-destructive-500: #e83e2e;
+  --color-destructive-600: #c83123;
+  --color-destructive-700: #9f261c;
+  --color-destructive-800: #761c14;
+  --color-destructive-900: #4e120d;
+}
+
+/* Semantic Mappings - Light Theme */
+:root {
+  /* Backgrounds */
+  --bg: var(--color-neutral-50);
+  --bg-muted: var(--color-neutral-100);
+  --bg-inverted: var(--color-neutral-900);
+
+  /* Foregrounds */
+  --fg: var(--color-primary-900);
+  --fg-muted: var(--color-neutral-600);
+  --fg-inverted: var(--color-neutral-50);
+
+  /* Accents */
+  --accent: var(--color-success-500);
+  --accent-hover: var(--color-success-600);
+  --accent-fg: var(--color-neutral-50);
+
+  /* Status colors */
+  --destructive: var(--color-destructive-500);
+  --destructive-hover: var(--color-destructive-600);
+  --warning: var(--color-warning-500);
+  --warning-hover: var(--color-warning-600);
+  --success: var(--color-success-500);
+  --success-hover: var(--color-success-600);
+}
+
+/* Spacing Scale */
+:root {
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+}
+
+/* Radius (Corners) */
+:root {
+  --radius-none: 0;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* Shadows / Elevation */
+:root {
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-2: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-3: 0 6px 16px rgba(0,0,0,0.10);
+  --shadow-4: 0 12px 24px rgba(0,0,0,0.12);
+  --shadow-focus: 0 0 0 3px var(--ring);
+}
+
+/* Z-Layers */
+:root {
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-modal: 1200;
+  --z-popover: 1300;
+  --z-toast: 1400;
+  --z-tooltip: 1500;
+}
+
+/* Borders & Rings */
+:root {
+  --border: 1px solid var(--color-neutral-300);
+  --border-strong: 1px solid var(--color-neutral-400);
+  --ring: var(--color-primary-500);
+  --ring-offset: var(--bg);
+  --ring-width: 3px;
+}
+
+/* Motion (Durations & Easing) */
+:root {
+  --ease-standard: cubic-bezier(.2,.0,.2,1);
+  --ease-emphasized: cubic-bezier(.2,.0,0,.9);
+  --duration-fast: 120ms;
+  --duration-med: 200ms;
+  --duration-slow: 320ms;
+  --scale-press: 0.98;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Overlays, Backdrops & Blurs */
+:root {
+  --overlay: rgba(0, 0, 0, 0.45);
+  --backdrop-blur: 6px;
+}
+
+/* State Tokens (Hover/Active/Disabled) */
+:root {
+  --state-hover-bg: color-mix(in oklab, var(--accent) 12%, transparent);
+  --state-active-bg: color-mix(in oklab, var(--accent) 18%, transparent);
+  --state-disabled-fg: color-mix(in oklab, var(--fg) 50%, transparent);
+}

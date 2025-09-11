@@ -1,0 +1,115 @@
+/* Theme System - Subtaskr */
+
+/* Light Theme (Default) */
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg: var(--color-neutral-50);
+  --bg-muted: var(--color-neutral-100);
+  --bg-inverted: var(--color-neutral-900);
+
+  /* Foregrounds */
+  --fg: var(--color-primary-900);
+  --fg-muted: var(--color-neutral-600);
+  --fg-inverted: var(--color-neutral-50);
+
+  /* Accents */
+  --accent: var(--color-success-500);
+  --accent-hover: var(--color-success-600);
+  --accent-fg: var(--color-neutral-50);
+
+  /* Status colors */
+  --destructive: var(--color-destructive-500);
+  --destructive-hover: var(--color-destructive-600);
+  --warning: var(--color-warning-500);
+  --warning-hover: var(--color-warning-600);
+  --success: var(--color-success-500);
+  --success-hover: var(--color-success-600);
+
+  /* Borders */
+  --border: 1px solid var(--color-neutral-300);
+  --border-strong: 1px solid var(--color-neutral-400);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg: var(--color-neutral-900);
+  --bg-muted: var(--color-neutral-800);
+  --bg-inverted: var(--color-neutral-50);
+
+  /* Foregrounds */
+  --fg: var(--color-neutral-50);
+  --fg-muted: var(--color-neutral-400);
+  --fg-inverted: var(--color-primary-900);
+
+  /* Accents */
+  --accent: var(--color-success-400);
+  --accent-hover: var(--color-success-300);
+  --accent-fg: var(--color-neutral-900);
+
+  /* Status colors */
+  --destructive: var(--color-destructive-400);
+  --destructive-hover: var(--color-destructive-300);
+  --warning: var(--color-warning-400);
+  --warning-hover: var(--color-warning-300);
+  --success: var(--color-success-400);
+  --success-hover: var(--color-success-300);
+
+  /* Borders */
+  --border: 1px solid var(--color-neutral-700);
+  --border-strong: 1px solid var(--color-neutral-600);
+}
+
+/* High Contrast Theme */
+[data-theme="hc"] {
+  /* Backgrounds */
+  --bg: #000000;
+  --bg-muted: #1a1a1a;
+  --bg-inverted: #ffffff;
+
+  /* Foregrounds */
+  --fg: #ffffff;
+  --fg-muted: #cccccc;
+  --fg-inverted: #000000;
+
+  /* Accents */
+  --accent: #00ff00;
+  --accent-hover: #00cc00;
+  --accent-fg: #000000;
+
+  /* Status colors */
+  --destructive: #ff0000;
+  --destructive-hover: #cc0000;
+  --warning: #ffff00;
+  --warning-hover: #cccc00;
+  --success: #00ff00;
+  --success-hover: #00cc00;
+
+  /* Borders */
+  --border: 2px solid #ffffff;
+  --border-strong: 3px solid #ffffff;
+}
+
+/* System Theme Detection */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    /* Dark theme as default when system prefers dark */
+    --bg: var(--color-neutral-900);
+    --bg-muted: var(--color-neutral-800);
+    --bg-inverted: var(--color-neutral-50);
+    --fg: var(--color-neutral-50);
+    --fg-muted: var(--color-neutral-400);
+    --fg-inverted: var(--color-primary-900);
+    --accent: var(--color-success-400);
+    --accent-hover: var(--color-success-300);
+    --accent-fg: var(--color-neutral-900);
+    --destructive: var(--color-destructive-400);
+    --destructive-hover: var(--color-destructive-300);
+    --warning: var(--color-warning-400);
+    --warning-hover: var(--color-warning-300);
+    --success: var(--color-success-400);
+    --success-hover: var(--color-success-300);
+    --border: 1px solid var(--color-neutral-700);
+    --border-strong: 1px solid var(--color-neutral-600);
+  }
+}

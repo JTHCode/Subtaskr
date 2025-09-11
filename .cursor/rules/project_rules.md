@@ -18,6 +18,8 @@ These rules apply across the entire Subtaskr codebase. Always follow them when g
 ---
 
 ## Frontend (Next.js + Tailwind + shadcn/ui)
+- [docs/uiux-brief.md](docs/uiux-brief.md) → This document defines the **design principles, patterns, and standards** for Subtaskr. It consolidates accessibility, theming, motion, and UI patterns. Refer to this document for design related tasks first.
+
 5. **Styling**: Use Tailwind for all styling. Prefer utility-first classes, avoid inline styles.  
 6. **UI Components**: Use `shadcn/ui` for consistent design. Extend with custom components only if necessary.  
 7. **State Management**: Use React hooks (or Server Actions where applicable). Avoid external state libraries unless scoped to a complex feature.  
