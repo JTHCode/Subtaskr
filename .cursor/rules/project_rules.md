@@ -12,9 +12,23 @@ These rules apply across the entire Subtaskr codebase. Always follow them when g
    - `/components` → reusable UI (use shadcn/ui patterns)  
    - `/lib` → helpers (auth, db, stripe, ai, utils)  
    - `/prisma` → schema and migrations  
-   - `/docs` → reference files (README, mvp_guide, project_rules, future docs)  
+   - `/docs` → reference files (README, mvp_guide, uiux-brief, future docs)  
 4. **No Hardcoding Secrets**: All secrets/keys must come from `process.env` with `.env.example` updated accordingly.  
-
+5. **Always use Playwright for verification when making changes to the demo website or UI components**:
+   - Playwright is configured to auto-start the dev server
+   - Tests cover all demo pages, accessibility, and responsive design  
+   - Use `npm run test:e2e:ui` for visual debugging
+   - Screenshots are automatically captured for visual verification
+   - All tests run across 5 different browsers/devices
+   Testing Commands Available:
+      - `npm run test:e2e` - Full test suite (headless)
+      - `npm run test:e2e:ui` - Interactive mode with UI
+      - `npm run test:e2e:headed` - Watch tests run in browser
+      - `npm run test:e2e:debug` - Step-by-step debugging
+   - Artifacts Generated:
+      - Screenshots in `/screenshots/`
+      - HTML reports in `playwright-report/`
+      - Videos/traces on failures
 ---
 
 ## Frontend (Next.js + Tailwind + shadcn/ui)

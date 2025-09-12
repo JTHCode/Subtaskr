@@ -20,11 +20,10 @@ import { Plus } from 'lucide-react'
 
 export default function ComponentsDemo() {
   const [dialogOpen, setDialogOpen] = useState(false)
-  const [commandOpen, setCommandOpen] = useState(false)
   const [theme, setTheme] = useState<'light' | 'dark' | 'hc' | 'system'>('light')
 
   return (
-    <div className="min-h-screen bg-background p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-6xl mx-auto space-y-8">
         <div>
           <h1 className="text-h1-lg font-heading mb-4">Components Demo</h1>
@@ -233,7 +232,7 @@ export default function ComponentsDemo() {
                 </DialogContent>
               </Dialog>
               
-              <Button variant="outline" onClick={() => setCommandOpen(true)}>
+              <Button variant="outline" onClick={() => alert('Command palette would open')}>
                 Open Command Palette
               </Button>
             </div>
@@ -276,25 +275,25 @@ export default function ComponentsDemo() {
           <CardContent>
             <div className="flex gap-2">
               <Button 
-                variant={theme === 'light' ? 'default' : 'outline'}
+                variant={theme === 'light' ? 'primary' : 'outline'}
                 onClick={() => setTheme('light')}
               >
                 Light
               </Button>
               <Button 
-                variant={theme === 'dark' ? 'default' : 'outline'}
+                variant={theme === 'dark' ? 'primary' : 'outline'}
                 onClick={() => setTheme('dark')}
               >
                 Dark
               </Button>
               <Button 
-                variant={theme === 'hc' ? 'default' : 'outline'}
+                variant={theme === 'hc' ? 'primary' : 'outline'}
                 onClick={() => setTheme('hc')}
               >
                 High Contrast
               </Button>
               <Button 
-                variant={theme === 'system' ? 'default' : 'outline'}
+                variant={theme === 'system' ? 'primary' : 'outline'}
                 onClick={() => setTheme('system')}
               >
                 System

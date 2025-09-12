@@ -4,8 +4,10 @@ This document defines the icon mappings for Subtaskr’s UI. Cursor AI should us
 
 | UI Element / Action   | Icon Source |         Icon Name / Path        | Notes                                |
 |-----------------------|-------------|---------------------------------|--------------------------------------|
+| Submit / Send         | Lucide      | `send-horizontal`               | Submit / send icon button |
 | Dashboard / Home      | Lucide      | `layout-dashboard`              | Nav item |
 | Project               | Lucide      | `folder`                        | Used for project list. `folder-open` icon when active |
+| Expand Side bar       | Lucide      | `arrow-right-from-line`         | Expands the left-side side bar |
 | Add Task              | Lucide      | `square-plus`                   | Button for adding new task |
 | Delete Task           | Lucide      | `trash-2`                       | Confirm before destructive |
 | Edit Task             | Lucide      | `square-pen`                    | Makes title and description of task editable |

@@ -50,7 +50,7 @@ export default function TypographyDemo() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-4xl mx-auto space-y-8">
         <div>
           <h1 className="text-h1-lg font-heading mb-4">Typography System Demo</h1>

@@ -7,7 +7,10 @@ Cursor AI should use this document as the **primary reference** when working on 
 For detailed specifications, see:  
 - [docs/design-tokens.md](docs/design-tokens.md) → Colors, typography scale, spacing, radii, shadows, z-layers, motion tokens  
 - [docs/typography.md](docs/typography.md) → Type families, weights, responsive scale  
-
+- [docs/layout.md](docs/layout.md) → Defines the app layout system, grids, and responsive breakpoints
+- [docs/mvp-guide.md](docs/mvp-guide.md) → General summaries of project info and user flow
+- [docs/icon-assignments.md](docs/icon-assignments.md) → Defines the icon mappings
+docs\icon-assignments.md
 ---
 
 ## 🌟 North Star UX Statement

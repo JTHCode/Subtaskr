@@ -26,8 +26,31 @@
   --success-hover: var(--color-success-600);
 
   /* Borders */
-  --border: 1px solid var(--color-neutral-300);
-  --border-strong: 1px solid var(--color-neutral-400);
+  --border: var(--color-neutral-300);
+  --border-strong: var(--color-neutral-400);
+
+  /* Tailwind CSS variables in HSL format */
+  --background: 0 0% 100%;
+  --foreground: 222 84% 4.9%;
+  --muted: 210 40% 98%;
+  --muted-foreground: 215 16% 47%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 84% 4.9%;
+  --primary: 142 76% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 95%;
+  --secondary-foreground: 222 47% 11%;
+  --accent: 142 76% 36%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --success: 142 76% 36%;
+  --success-foreground: 0 0% 100%;
+  --ring: 222 84% 4.9%;
 }
 
 /* Dark Theme */
@@ -56,8 +79,31 @@
   --success-hover: var(--color-success-300);
 
   /* Borders */
-  --border: 1px solid var(--color-neutral-700);
-  --border-strong: 1px solid var(--color-neutral-600);
+  --border: var(--color-neutral-700);
+  --border-strong: var(--color-neutral-600);
+
+  /* Tailwind CSS variables in HSL format */
+  --background: 222 84% 4.9%;
+  --foreground: 0 0% 100%;
+  --muted: 215 28% 17%;
+  --muted-foreground: 215 20% 65%;
+  --popover: 222 84% 4.9%;
+  --popover-foreground: 0 0% 100%;
+  --card: 222 84% 4.9%;
+  --card-foreground: 0 0% 100%;
+  --primary: 142 76% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 142 76% 36%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 63% 31%;
+  --destructive-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --success: 142 76% 36%;
+  --success-foreground: 0 0% 100%;
+  --ring: 142 76% 36%;
 }
 
 /* High Contrast Theme */
@@ -86,8 +132,24 @@
   --success-hover: #00cc00;
 
   /* Borders */
-  --border: 2px solid #ffffff;
-  --border-strong: 3px solid #ffffff;
+  --border: #ffffff;
+  --border-strong: #ffffff;
+
+  /* Additional Tailwind variables */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --muted: var(--bg-muted);
+  --muted-foreground: var(--fg-muted);
+  --popover: var(--bg);
+  --popover-foreground: var(--fg);
+  --card: var(--bg);
+  --card-foreground: var(--fg);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-fg);
+  --secondary: #333333;
+  --secondary-foreground: #ffffff;
+  --accent-foreground: var(--fg);
+  --ring: #00ff00;
 }
 
 /* System Theme Detection */
@@ -109,7 +171,7 @@
     --warning-hover: var(--color-warning-300);
     --success: var(--color-success-400);
     --success-hover: var(--color-success-300);
-    --border: 1px solid var(--color-neutral-700);
-    --border-strong: 1px solid var(--color-neutral-600);
+    --border: var(--color-neutral-700);
+    --border-strong: var(--color-neutral-600);
   }
 }

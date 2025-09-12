@@ -41,7 +41,7 @@ export default function TokensDemo() {
   ]
 
   return (
-    <div className="min-h-screen bg-background p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-6xl mx-auto space-y-8">
         <div>
           <h1 className="text-h1-lg font-heading mb-4">Design Tokens Demo</h1>
@@ -175,7 +175,7 @@ export default function TokensDemo() {
               {[0, 1, 2, 3, 4].map((level) => (
                 <div key={level} className="text-center space-y-2">
                   <div 
-                    className="w-16 h-16 bg-background border mx-auto"
+                    className="w-16 h-16 bg-white border mx-auto"
                     style={{ boxShadow: `var(--shadow-${level})` }}
                   />
                   <div className="text-sm font-semibold">Shadow {level}</div>
